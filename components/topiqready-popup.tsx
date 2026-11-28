@@ -4,14 +4,33 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-export function TopIqReadyPopup() {
-  const [open, setOpen] = useState(false)
+type TopIqReadyPopupProps = {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+
+export function TopIqReadyPopup({
+  open: controlledOpen,
+  onOpenChange,
+}: TopIqReadyPopupProps = {}) {
+  const [internalOpen, setInternalOpen] = useState(controlledOpen ?? false)
   const titleId = useId()
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    setOpen(true)
-  }, [])
+    if (controlledOpen === undefined) setInternalOpen(true)
+  }, [controlledOpen])
+
+  useEffect(() => {
+    if (controlledOpen !== undefined) setInternalOpen(controlledOpen)
+  }, [controlledOpen])
+
+  const open = controlledOpen ?? internalOpen
+
+  function setOpen(nextOpen: boolean) {
+    if (controlledOpen === undefined) setInternalOpen(nextOpen)
+    onOpenChange?.(nextOpen)
+  }
 
   useEffect(() => {
     if (!open) return

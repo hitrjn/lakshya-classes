@@ -6,8 +6,8 @@ import { SectionHeading } from '@/components/section-heading'
 import { FacultyGrid } from '@/components/faculty-grid'
 import { CtaBand } from '@/components/cta-band'
 import { TopIqReadyPromo } from '@/components/topiqready-promo'
-import { TopIqReadyPopup } from '@/components/topiqready-popup'
 import { LsatPromo } from '@/components/lsat-promo'
+import { PromotionPopups } from '@/components/promotion-popups'
 
 export const metadata: Metadata = {
   title: 'Lakshya Classes | IIT JEE, NEET & Board Coaching in Ranchi, Patna & Arrah',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main>
-      <TopIqReadyPopup />
+      <PromotionPopups />
       <Hero />
       <Stats />
       <WhyUs />
