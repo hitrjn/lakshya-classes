@@ -7,6 +7,7 @@ import { FacultyGrid } from '@/components/faculty-grid'
 import { CtaBand } from '@/components/cta-band'
 import { TopIqReadyPromo } from '@/components/topiqready-promo'
 import { TopIqReadyPopup } from '@/components/topiqready-popup'
+import { LsatPromo } from '@/components/lsat-promo'
 
 export const metadata: Metadata = {
   title: 'Lakshya Classes | IIT JEE, NEET & Board Coaching in Ranchi, Patna & Arrah',
@@ -42,6 +43,7 @@ export default function HomePage() {
         title="Keep building your path to success"
         description="Discover more learning resources and tools at TopIQReady.in."
       />
+      <LsatPromo />
 
       <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
         <SectionHeading
